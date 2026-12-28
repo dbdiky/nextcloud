@@ -34,3 +34,9 @@ cronjob:
 resources:
   requests: { cpu: 100m, memory: 512Mi }
   limits:   { memory: 1Gi }
+
+extraVolumes:
+  - name: store
+    hostPath:
+       path: /mnt/store          # the drive on the server
+       type: Directory
