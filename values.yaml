@@ -1,0 +1,36 @@
+nextcloud:
+  host: 192.168.86.247
+  trustedDomains:
+    - 192.168.86.247
+  existingSecret:
+    enabled: true
+    secretName: nextcloud-admin
+    usernameKey: nextcloud-username
+    passwordKey: nextcloud-password
+
+internalDatabase:
+  enabled: true              # SQLite
+externalDatabase:
+  enabled: false
+postgresql:
+  enabled: false
+mariadb:
+  enabled: false
+
+persistence:
+  enabled: true
+  storageClass: csi-rawfile-default
+  size: 100Gi                # check free disk on the node first: df -h
+
+service:
+  type: LoadBalancer
+  port: 80
+  annotations:
+    metallb.io/loadBalancerIPs: "192.168.86.247"
+
+cronjob:
+  enabled: true              # background jobs, which Nextcloud needs
+
+resources:
+  requests: { cpu: 100m, memory: 512Mi }
+  limits:   { memory: 1Gi }
