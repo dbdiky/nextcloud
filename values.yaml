@@ -12,7 +12,10 @@ nextcloud:
       hostPath:
         path: /mnt/store
         type: Directory
-
+  extraVolumeMounts:
+    - name: store
+      mountPath: /media/store
+      readOnly: true
 internalDatabase:
   enabled: true              # SQLite
 externalDatabase:
