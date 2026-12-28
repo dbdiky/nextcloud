@@ -15,7 +15,7 @@ nextcloud:
   extraVolumeMounts:
     - name: store
       mountPath: /media/store
-      readOnly: true
+      readOnly: false
 internalDatabase:
   enabled: true              # SQLite
 externalDatabase:
